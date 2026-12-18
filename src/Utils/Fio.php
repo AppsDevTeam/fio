@@ -55,8 +55,10 @@ final class Fio
 	public static function toDate(string $value): DateTimeImmutable
 	{
 		// Fio sometimes sends the date without the timezone offset
-		$date = DateTimeImmutable::createFromFormat('!Y-m-dO', $value)
-			?: DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+		$date = DateTimeImmutable::createFromFormat('!Y-m-dO', $value);
+		if ($date === false) {
+			$date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+		}
 		assert($date instanceof DateTimeImmutable);
 
 		return $date;
