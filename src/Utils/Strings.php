@@ -28,6 +28,10 @@ final class Strings
 	public static function createFromFormat(string $value, string $format, bool $midnight = true): \DateTimeInterface
 	{
 		$dt = date_create_from_format($format, $value);
+		if ($dt === false && substr($format, -1) === 'O') {
+			// Fio sometimes sends the date without the timezone offset
+			$dt = date_create_from_format(substr($format, 0, -1), $value);
+		}
 		if ($dt === false) {
 			throw new InvalidArgument('Create DateTime from string faild. Probably you have bad format.');
 		}
